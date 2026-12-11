@@ -13,13 +13,15 @@ GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 # Export Settings
 # Default path for exported files if --output is not specified
-EXPORT_DIR = os.getenv("EXPORT_DIR", "/Users/kent/Documents/citation")
+EXPORT_DIR = os.getenv("EXPORT_DIR", os.path.expanduser("~/Documents/citation"))
 
 # Obsidian Settings
 # Vault directory where new paper notes are saved.
 OBSIDIAN_PAPER_DIR = os.getenv(
     "OBSIDIAN_PAPER_DIR",
-    "/Users/kent/Library/Mobile Documents/com~apple~CloudDocs/Obsidian/paper",
+    os.path.expanduser(
+        "~/Library/Mobile Documents/iCloud~md~obsidian/Documents/Vault/paper"
+    ),
 )
 
 def validate_config():
